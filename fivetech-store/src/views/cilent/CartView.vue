@@ -69,8 +69,14 @@
 
                 <div class="item-price" data-label="Đơn giá">
                   {{ formatPrice(
+<<<<<<< HEAD
                     (Number(item.product?.discount_price || item.product?.base_price || 0))
                     + ((item.variant?.price_extra && Number(item.variant.price_extra) > 0) ? Number(item.variant.price_extra) : 0)
+=======
+                    item.variant?.price_extra && item.variant.price_extra > 0 
+                      ? (item.price || 0) + Number(item.variant.price_extra)
+                      : (item.discount_price || item.price || item.variant?.product?.discount_price || 0)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                   ) }}
                 </div>
 
@@ -92,8 +98,14 @@
 
                 <div class="item-subtotal col-subtotal" data-label="Thành tiền">
                   {{ formatPrice(
+<<<<<<< HEAD
                     ((Number(item.product?.discount_price || item.product?.base_price || 0))
                     + ((item.variant?.price_extra && Number(item.variant.price_extra) > 0) ? Number(item.variant.price_extra) : 0)
+=======
+                    (item.variant?.price_extra && Number(item.variant.price_extra) > 0
+                      ? (item.price || 0) + Number(item.variant.price_extra)
+                      : (item.discount_price || item.price || item.variant?.product?.discount_price || 0)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                     ) * item.quantity
                   ) }}
                 </div>
@@ -137,9 +149,15 @@
                   class="coupon-input" 
                   :disabled="cartStore.loading"
                 />
+<<<<<<< HEAD
                 <button
                   class="coupon-btn"
                   @click="applyCoupon"
+=======
+                <button 
+                  class="coupon-btn" 
+                  @click="cartStore.applyCoupon" 
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                   :disabled="cartStore.loading"
                 >Áp dụng</button>
               </div>
@@ -196,7 +214,11 @@
 </template>
 
 <script setup>
+<<<<<<< HEAD
 import { onMounted } from 'vue'
+=======
+import { ref, onMounted } from 'vue'
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { useAuthStore } from '@/stores/auth'
@@ -205,8 +227,15 @@ const cartStore = useCartStore()
 const auth = useAuthStore()
 const router = useRouter()
 
+<<<<<<< HEAD
 const formatPrice = (price) => {
   return new Intl.NumberFormat('vi-VN').format(price || 0) + '₫'
+=======
+const couponCode = ref('')
+
+const formatPrice = (price) => {
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price || 0)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 
 const updateQty = async (id, qty) => {
@@ -228,10 +257,16 @@ const remove = async (id) => {
 }
 
 const applyCoupon = async () => {
+<<<<<<< HEAD
   const code = cartStore.couponCode?.trim()
   if (!code) return alert('Vui lòng nhập mã giảm giá')
   try {
     await cartStore.applyCoupon(code)
+=======
+  if (!couponCode.value.trim()) return alert('Vui lòng nhập mã giảm giá')
+  try {
+    await cartStore.applyCoupon(couponCode.value.trim())
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     alert('Áp dụng mã giảm giá thành công!')
   } catch (err) {
     alert('Mã giảm giá không hợp lệ hoặc đã hết hạn: ' + (err.response?.data?.message || err.message))

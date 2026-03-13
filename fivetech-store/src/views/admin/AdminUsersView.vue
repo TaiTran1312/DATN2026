@@ -67,9 +67,12 @@
                   <button class="action-btn edit" @click="openEditModal(user)" title="Sửa">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
                   </button>
+<<<<<<< HEAD
                   <button class="action-btn delete" @click="deleteUser(user)" title="Xóa">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                   </button>
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                 </div>
               </td>
             </tr>
@@ -125,6 +128,7 @@
               <span style="font-size: 14px; color: var(--admin-text-soft);">{{ editingUser.is_active ? 'Hoạt động' : 'Bị khoá' }}</span>
             </div>
           </div>
+<<<<<<< HEAD
           <div class="admin-form-group">
             <label>Đặt lại mật khẩu <span style="font-size: 12px; color: var(--admin-text-soft); font-weight: 400;">(bỏ trống nếu không đổi)</span></label>
             <div class="password-input-wrapper">
@@ -141,6 +145,8 @@
               </button>
             </div>
           </div>
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         </div>
         <div class="admin-modal-footer">
           <button class="admin-btn admin-btn-outline" @click="showEditModal = false">Huỷ</button>
@@ -161,7 +167,10 @@ const itemsPerPage = 10
 const loading = ref(false)
 const showEditModal = ref(false)
 const editingUser = ref(null)
+<<<<<<< HEAD
 const showPassword = ref(false)
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 const users = ref([])
 const totalItems = ref(0)
@@ -182,15 +191,27 @@ const fetchUsers = async () => {
       page: currentPage.value
     }
 
+<<<<<<< HEAD
 
     const res = await api.get('/admin/users', { params })
 
+=======
+    console.log('🔄 Gọi API users:', '/admin/users', 'params:', params)
+
+    const res = await api.get('/admin/users', { params })
+
+    console.log('✅ Response users:', res.data)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
     users.value = res.data.data || res.data || []
     totalItems.value = res.data.total || users.value.length
     totalPages.value = res.data.last_page || Math.ceil(totalItems.value / itemsPerPage)
   } catch (err) {
     console.error('❌ Lỗi tải người dùng:', err)
+<<<<<<< HEAD
+=======
+    console.log('Response lỗi:', err.response?.data)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   } finally {
     loading.value = false
   }
@@ -234,8 +255,12 @@ const toggleUserStatus = async (user) => {
 
 // Edit modal
 const openEditModal = (user) => {
+<<<<<<< HEAD
   editingUser.value = { ...user, new_password: '' }
   showPassword.value = false
+=======
+  editingUser.value = { ...user }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   showEditModal.value = true
 }
 
@@ -249,6 +274,7 @@ const saveUser = async () => {
       address: editingUser.value.address,
       is_active: editingUser.value.is_active
     }
+<<<<<<< HEAD
     // Chỉ gửi mật khẩu mới nếu admin có nhập
     if (editingUser.value.new_password && editingUser.value.new_password.trim()) {
       if (editingUser.value.new_password.length < 6) {
@@ -274,6 +300,14 @@ const deleteUser = async (user) => {
     await fetchUsers()
   } catch (err) {
     alert(err.response?.data?.message || 'Lỗi khi xóa người dùng')
+=======
+    await api.put(`/admin/users/${id}`, payload)
+    fetchUsers()
+    showEditModal.value = false
+  } catch (err) {
+    console.error('Lỗi cập nhật user:', err)
+    alert('Có lỗi khi lưu thay đổi')
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   }
 }
 </script>
@@ -315,6 +349,7 @@ const deleteUser = async (user) => {
 .toggle-switch.active::before {
   transform: translateX(20px);
 }
+<<<<<<< HEAD
 
 .password-input-wrapper {
   position: relative;
@@ -345,4 +380,6 @@ const deleteUser = async (user) => {
 .password-toggle-btn:hover {
   color: var(--admin-text);
 }
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 </style>

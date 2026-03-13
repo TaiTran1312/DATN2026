@@ -42,8 +42,13 @@
             </tr>
           </thead>
           <tbody>
+<<<<<<< HEAD
             <tr v-for="cat in categories" :key="cat.category_id">
               <td style="font-weight:600; color: var(--admin-text);">#{{ cat.category_id }}</td>
+=======
+            <tr v-for="cat in categories" :key="cat.id">
+              <td style="font-weight:600; color: var(--admin-text);">#{{ cat.id }}</td>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
               <td style="font-weight:600; color: var(--admin-text);">
                 <span style="display: inline-flex; align-items: center; gap: 8px;">
                   <span :style="{ width: '8px', height: '8px', borderRadius: '50%', background: cat.color || '#6366f1', display: 'inline-block' }"></span>
@@ -68,9 +73,12 @@
                   <button class="action-btn edit" @click="openEditModal(cat)" title="Sửa">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
                   </button>
+<<<<<<< HEAD
                   <button class="action-btn delete" @click="deleteCategory(cat)" title="Xóa">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                   </button>
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                 </div>
               </td>
             </tr>
@@ -140,7 +148,11 @@ const fetchCategories = async () => {
     const params = {
       search: searchQuery.value.trim()
     }
+<<<<<<< HEAD
     const res = await api.get('/admin/categories', { params })
+=======
+    const res = await api.get('/categories', { params })
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     categories.value = res.data.data || res.data || []
     totalItems.value = res.data.total || categories.value.length
   } catch (err) {
@@ -185,6 +197,7 @@ const closeModal = () => {
   showModal.value = false
 }
 
+<<<<<<< HEAD
 const deleteCategory = async (cat) => {
   if (!confirm(`Bạn có chắc muốn xóa danh mục "${cat.name}"?`)) return
   try {
@@ -195,13 +208,21 @@ const deleteCategory = async (cat) => {
   }
 }
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 const submitForm = async () => {
   try {
     const payload = { ...form.value }
     if (isEditing.value) {
+<<<<<<< HEAD
       await api.put(`/admin/categories/${form.value.id}`, payload)
     } else {
       await api.post('/admin/categories', payload)
+=======
+      await api.put(`/categories/${form.value.id}`, payload)
+    } else {
+      await api.post('/categories', payload)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     }
     fetchCategories()
     closeModal()
@@ -215,7 +236,11 @@ const submitForm = async () => {
 const toggleVisibility = async (cat) => {
   try {
     const newStatus = !cat.is_visible
+<<<<<<< HEAD
     await api.put(`/admin/categories/${cat.id}`, { is_visible: newStatus })
+=======
+    await api.put(`/categories/${cat.id}`, { is_visible: newStatus })
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     cat.is_visible = newStatus
   } catch (err) {
     console.error('Lỗi cập nhật trạng thái:', err)

@@ -1,4 +1,10 @@
 import axios from 'axios'
+<<<<<<< HEAD
+=======
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1',
@@ -9,10 +15,26 @@ const api = axios.create({
   },
 })
 
+<<<<<<< HEAD
 // Interceptor request: tự động thêm token
 api.interceptors.request.use(async (config) => {
   // Bỏ qua CSRF vì đã dùng Bearer Token
   // CSRF chỉ cần cho web routes, không cần cho API routes
+=======
+// Interceptor request: tự động lấy CSRF + thêm token
+api.interceptors.request.use(async (config) => {
+  const methodsNeedCsrf = ['post', 'put', 'patch', 'delete']
+  if (methodsNeedCsrf.includes(config.method)) {
+    try {
+      await axios.get('/sanctum/csrf-cookie', {
+        baseURL: api.defaults.baseURL,
+        withCredentials: true,
+      })
+    } catch (csrfErr) {
+      console.warn('Không lấy được CSRF token:', csrfErr)
+    }
+  }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
   if (config.url.startsWith('/admin') || config.url.startsWith('/api/v1/admin')) {
     const adminToken = localStorage.getItem('admin_token')
@@ -30,6 +52,7 @@ api.interceptors.request.use(async (config) => {
   return config
 })
 
+<<<<<<< HEAD
 // Toast notification thay cho alert (không block UI, không reload trang)
 const showToast = (message, type = 'error') => {
   // Xóa toast cũ nếu có
@@ -78,11 +101,14 @@ const showToast = (message, type = 'error') => {
 // Flag tránh redirect lặp
 let isRedirecting401 = false
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 // Interceptor response: xử lý lỗi global
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     const status = error.response?.status
+<<<<<<< HEAD
     const url = error.config?.url || ''
 
     // Bỏ qua interceptor cho các endpoint login và /user (để store tự xử lý)
@@ -93,10 +119,15 @@ api.interceptors.response.use(
     if ((status === 401 || status === 419) && !isRedirecting401) {
       isRedirecting401 = true
 
+=======
+
+    if (status === 401 || status === 419) {
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
       localStorage.removeItem('token')
       localStorage.removeItem('admin_token')
       localStorage.removeItem('user')
 
+<<<<<<< HEAD
       showToast('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.')
 
       // Dùng setTimeout để đợi Vue Router sẵn sàng
@@ -114,6 +145,15 @@ api.interceptors.response.use(
           isRedirecting401 = false
         })
       }, 500)
+=======
+      if (window.location.pathname.startsWith('/admin')) {
+        router.push('/admin/login')
+      } else {
+        router.push('/login')
+      }
+
+      alert('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.')
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     }
 
     return Promise.reject(error)
@@ -195,7 +235,11 @@ export const handleSocialCallback = async () => {
   const urlParams = new URLSearchParams(window.location.search)
   const token = urlParams.get('token')
   const user = urlParams.get('user')
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   if (token) {
     localStorage.setItem('token', token)
     if (user) {
@@ -217,5 +261,8 @@ export const forgotPassword = (email) => api.post('/password/forgot', { email })
 // Reset password with token
 export const resetPassword = (data) => api.post('/password/reset', data)
 
+<<<<<<< HEAD
 export { showToast }
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 export default api

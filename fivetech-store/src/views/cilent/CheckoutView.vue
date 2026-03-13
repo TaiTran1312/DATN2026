@@ -88,6 +88,7 @@
                 Thông tin khách hàng
               </h3>
               
+<<<<<<< HEAD
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label">Họ và tên <span class="required">*</span></label>
@@ -135,6 +136,19 @@
                     :class="{ 'error': errors.address }"
                   />
                   <span class="form-error" v-if="errors.address">{{ errors.address }}</span>
+=======
+              <div class="customer-info-display">
+                <div class="info-row">
+                  <span class="info-label">Trạng thái:</span>
+                  <span class="info-value">Khách chưa đăng nhập</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">User ID (Guest):</span>
+                  <span class="info-value">1</span>
+                </div>
+                <div class="info-note">
+                  Thông tin đơn hàng sẽ được lấy từ user_id = 1
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                 </div>
               </div>
             </div>
@@ -287,6 +301,7 @@ const orderNote = ref('')
 
 // Computed: Kiểm tra form hợp lệ
 const formValid = computed(() => {
+<<<<<<< HEAD
   // Nếu đã đăng nhập → luôn hợp lệ
   if (authStore.isAuthenticated && authStore.user) {
     return true
@@ -295,11 +310,16 @@ const formValid = computed(() => {
   // Nếu khách chưa đăng nhập → kiểm tra thông tin bắt buộc
   const { name, phone, email, address } = customerInfo.value
   return name?.trim() && phone?.trim() && email?.trim() && address?.trim()
+=======
+  // Thông tin lấy từ bảng users, luôn hợp lệ
+  return true
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 })
 
 // Tính giá đơn vị sản phẩm (hỗ trợ giá biến thể)
 const calculatedUnitPrice = (item) => {
   if (!item) return 0
+<<<<<<< HEAD
   // Giá gốc = product discount_price hoặc base_price
   const basePrice = Number(item.product?.discount_price || item.product?.base_price || 0)
   // Cộng thêm price_extra của variant nếu có
@@ -311,6 +331,16 @@ const calculatedUnitPrice = (item) => {
 
 const formatPrice = (price) => {
   return new Intl.NumberFormat('vi-VN').format(price || 0) + '₫'
+=======
+  if (item.variant?.price_extra && Number(item.variant.price_extra) > 0) {
+    return (item.price || 0) + Number(item.variant.price_extra)
+  }
+  return item.discount_price || item.price || item.variant?.product?.discount_price || 0
+}
+
+const formatPrice = (price) => {
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price || 0)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 
 // Load dữ liệu khi mount
@@ -337,6 +367,7 @@ onMounted(async () => {
 
 // Đặt hàng
 const placeOrder = async () => {
+<<<<<<< HEAD
   // Validation cho khách chưa đăng nhập
   if (!authStore.isAuthenticated) {
     errors.value = {}
@@ -360,6 +391,8 @@ const placeOrder = async () => {
     }
   }
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   if (!formValid.value) {
     errorMessage.value = 'Không thể đặt hàng!'
     return
@@ -370,18 +403,26 @@ const placeOrder = async () => {
   errors.value = {}
 
   try {
+<<<<<<< HEAD
     // Chuẩn bị payload
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     const payload = {
       items: cartStore.items.map(item => ({
         cart_item_id: item.id,
         quantity: item.quantity,
         variant_id: item.variant_id || item.variant?.variant_id || null
       })),
+<<<<<<< HEAD
+=======
+      
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
       payment_method: selectedPayment.value,
       note: orderNote.value.trim(),
       coupon_code: cartStore.couponCode?.trim() || null
     }
 
+<<<<<<< HEAD
     // Nếu khách chưa đăng nhập → thêm thông tin khách hàng
     if (!authStore.isAuthenticated) {
       payload.customer_name = customerInfo.value.name.trim()
@@ -390,6 +431,9 @@ const placeOrder = async () => {
       payload.shipping_address = customerInfo.value.address.trim()
     }
 
+=======
+    console.log('Payload gửi đi:', payload)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
     const res = await api.post('/orders', payload)
 
@@ -402,6 +446,12 @@ const placeOrder = async () => {
     // Clear giỏ hàng
     await cartStore.clearCart()
     } catch (err) {
+<<<<<<< HEAD
+=======
+    console.log("STATUS:", err.response?.status)
+    console.log("FULL RESPONSE:", err.response?.data)
+    console.log("VALIDATION ERRORS:", err.response?.data?.errors)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
     if (err.response?.status === 422) {
       errors.value = err.response.data.errors || {}

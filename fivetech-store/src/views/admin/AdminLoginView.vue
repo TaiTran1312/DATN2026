@@ -72,10 +72,16 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+<<<<<<< HEAD
 import { useAdminAuthStore } from '@/stores/adminAuth'
 
 const router = useRouter()
 const adminAuth = useAdminAuthStore()
+=======
+import api from '@/api'
+
+const router = useRouter()
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 const email = ref('')
 const password = ref('')
@@ -89,6 +95,7 @@ const handleLogin = async () => {
   isLoading.value = true
 
   try {
+<<<<<<< HEAD
     const result = await adminAuth.login(email.value.trim(), password.value)
     
     if (result.success) {
@@ -99,6 +106,21 @@ const handleLogin = async () => {
     } else {
       errorMsg.value = result.message || 'Đăng nhập thất bại!'
     }
+=======
+    const res = await api.post('/admin/login', {
+      username: email.value.trim(),
+      password: password.value
+    })
+
+    // Lưu token admin riêng
+    localStorage.setItem('admin_token', res.data.token)
+
+    if (rememberMe.value) {
+      localStorage.setItem('rememberAdmin', 'true')
+    }
+
+    router.push('/admin')
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   } catch (err) {
     errorMsg.value = err.response?.data?.message || 'Đăng nhập thất bại!'
   } finally {

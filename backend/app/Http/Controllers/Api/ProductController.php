@@ -206,7 +206,11 @@ public function adminIndex(Request $request)
         $product->final_price = $product->discount_price ?? $product->base_price;
         $product->thumbnail = null;
         if ($product->variants->isNotEmpty()) {
+<<<<<<< HEAD
             $urls = $product->variants->first()->image_urls ?? [];
+=======
+            $urls = json_decode($product->variants->first()->image_urls, true) ?? [];
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             $product->thumbnail = !empty($urls[0]) ? "/storage/{$urls[0]}" : null;
         }
         return $product;
@@ -346,6 +350,7 @@ public function update($id, Request $request)
     return response()->json(['success' => true, 'product' => $product]);
 }
 
+<<<<<<< HEAD
 public function destroy($product_id)
 {
     $product = Product::findOrFail($product_id);
@@ -359,5 +364,7 @@ public function destroy($product_id)
     }
 }
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 }

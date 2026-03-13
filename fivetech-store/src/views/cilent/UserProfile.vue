@@ -200,9 +200,16 @@
                       <div class="progress-fill" :style="{ width: order.progress + '%' }"></div>
                     </div>
                     <div class="progress-steps">
+<<<<<<< HEAD
                       <div class="step" :class="{ completed: order.progress >= 33 }"><span class="step-dot"></span><span class="step-label">Chờ xử lý</span></div>
                       <div class="step" :class="{ completed: order.progress >= 66 }"><span class="step-dot"></span><span class="step-label">Đang giao</span></div>
                       <div class="step" :class="{ completed: order.progress >= 100 }"><span class="step-dot"></span><span class="step-label">Hoàn thành</span></div>
+=======
+                      <div class="step" :class="{ completed: order.step >= 1 }"><span class="step-dot"></span><span class="step-label">Đặt hàng</span></div>
+                      <div class="step" :class="{ completed: order.step >= 2 }"><span class="step-dot"></span><span class="step-label">Xác nhận</span></div>
+                      <div class="step" :class="{ completed: order.step >= 3 }"><span class="step-dot"></span><span class="step-label">Vận chuyển</span></div>
+                      <div class="step" :class="{ completed: order.step >= 4 }"><span class="step-dot"></span><span class="step-label">Thành công</span></div>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                     </div>
                   </div>
 
@@ -225,8 +232,12 @@
                     </div>
                     <div class="order-actions">
                       <button class="action-btn outline" @click="viewOrderDetail(order.order_code)">Xem chi tiết</button>
+<<<<<<< HEAD
                       <button class="action-btn danger" v-if="order.status === 'pending'" @click="cancelOrder(order)">Hủy đơn</button>
                       <button class="action-btn primary" v-if="order.status === 'shipping'" @click="confirmReceived(order)">Đã nhận hàng</button>
+=======
+                      <button class="action-btn primary" v-if="order.status === 'shipping'">Theo dõi vận chuyển</button>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                     </div>
                   </div>
                 </div>
@@ -279,6 +290,10 @@
                     </div>
                     <div class="order-actions">
                       <button class="action-btn outline" @click="viewOrderDetail(order.order_code)">Xem chi tiết</button>
+<<<<<<< HEAD
+=======
+                      <button v-if="order.status === 'delivered'" class="action-btn primary" @click="reorder(order)">Mua lại</button>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                     </div>
                   </div>
                 </div>
@@ -383,7 +398,11 @@ const tabs = [
 ]
 
 const formatPrice = (price) => {
+<<<<<<< HEAD
   return new Intl.NumberFormat('vi-VN').format(price || 0) + '₫'
+=======
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price || 0)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 
 const handleLogout = async () => {
@@ -415,6 +434,7 @@ const viewOrderDetail = (orderId) => {
 const reorder = (order) => {
   // Chuyển hướng đến trang sản phẩm đầu tiên trong đơn hàng
   if (order.items && order.items.length > 0) {
+<<<<<<< HEAD
     router.push(`/products/${order.items[0].slug}`)
   }
 }
@@ -448,6 +468,9 @@ const confirmReceived = async (order) => {
   } catch (err) {
     console.error('Confirm received failed:', err)
     alert(err.response?.data?.message || 'Không thể xác nhận. Vui lòng thử lại!')
+=======
+    router.push(`/products/${order.items[0].product_id}`)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   }
 }
 
@@ -655,6 +678,7 @@ onMounted(async () => {
   color: #16a34a;
 }
 
+<<<<<<< HEAD
 .action-btn.danger {
   background: #fee2e2;
   color: #dc2626;
@@ -663,6 +687,11 @@ onMounted(async () => {
 
 .action-btn.danger:hover {
   background: #fecaca;
+=======
+.order-card.history .order-status.cancelled {
+  background: #fee2e2;
+  color: #dc2626;
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 
 /* Spinner */

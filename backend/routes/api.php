@@ -13,7 +13,10 @@ use App\Http\Controllers\Api\PromotionController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\ContactController;
+<<<<<<< HEAD
 use App\Http\Controllers\Api\DashboardController;
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 // Tất cả route trong api.php đã có prefix /api tự động
 
@@ -73,6 +76,19 @@ Route::prefix('v1')->group(function () {
         // Logout
         Route::post('/logout', [AuthController::class, 'logout']);
 
+<<<<<<< HEAD
+=======
+        // Cart
+        Route::prefix('cart')->group(function () {
+            Route::get('/', [CartController::class, 'index']);
+            Route::post('/add', [CartController::class, 'add']);
+            Route::put('/update', [CartController::class, 'update']);
+            Route::delete('/remove/{id}', [CartController::class, 'remove']);
+            Route::delete('/clear', [CartController::class, 'clear']);
+            Route::get('/total', [CartController::class, 'total']);
+        });
+
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         // Wishlist
         Route::prefix('wishlist')->group(function () {
             Route::get('/', [WishlistController::class, 'index']);
@@ -81,9 +97,16 @@ Route::prefix('v1')->group(function () {
             Route::delete('/clear', [WishlistController::class, 'clear']);
         });
 
+<<<<<<< HEAD
         // Orders (cho user đã đăng nhập)
         Route::prefix('orders')->group(function () {
             Route::get('/', [OrderController::class, 'index']);
+=======
+        // Orders (cho user)
+        Route::prefix('orders')->group(function () {
+            Route::get('/', [OrderController::class, 'index']);
+            Route::post('/', [OrderController::class, 'store']);
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             Route::post('/{order_id}/cancel', [OrderController::class, 'cancel']);
             Route::post('/{order_id}/confirm-received', [OrderController::class, 'confirmReceived']);
             Route::post('/checkout/validate', [OrderController::class, 'validateCheckout']);
@@ -103,6 +126,7 @@ Route::prefix('v1')->group(function () {
         });
     });
 
+<<<<<<< HEAD
     // Public Cart (for guests - no auth required)
     Route::prefix('cart')->group(function () {
         Route::get('/', [CartController::class, 'index']);
@@ -114,6 +138,18 @@ Route::prefix('v1')->group(function () {
     });
 
     // PUBLIC ORDER CREATION (cho cả guest và user đã đăng nhập)
+=======
+    // Guest Cart (không cần đăng nhập)
+    Route::prefix('guest/cart')->group(function () {
+        Route::get('/', [CartController::class, 'guestIndex']);
+        Route::post('/add', [CartController::class, 'addGuest']);
+        Route::put('/update', [CartController::class, 'updateGuest']);
+        Route::delete('/remove/{variant_id}', [CartController::class, 'removeGuest']);
+        Route::delete('/clear', [CartController::class, 'clearGuest']);
+    });
+
+    // PUBLIC ORDER CREATION (cho cả guest và user)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     Route::post('/orders', [OrderController::class, 'store']);
 
     // PUBLIC ORDER VIEW (cho guest xem đơn hàng sau khi đặt)
@@ -126,8 +162,11 @@ Route::prefix('v1')->group(function () {
     // ======================
     Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
 
+<<<<<<< HEAD
         // Dashboard stats
         Route::get('/dashboard/stats', [DashboardController::class, 'stats']);
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
         // Quản lý người dùng (khách hàng)
         Route::prefix('users')->group(function () {
@@ -135,7 +174,10 @@ Route::prefix('v1')->group(function () {
             Route::get('/{user_id}', [UserController::class, 'show']);      // Chi tiết user
             Route::put('/{user_id}', [UserController::class, 'update']);    // Sửa user
             Route::put('/{user_id}/toggle-status', [UserController::class, 'toggleStatus']); // Ẩn/hiện
+<<<<<<< HEAD
             Route::delete('/{user_id}', [UserController::class, 'destroy']); // Xóa user
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         });
 
         // Quản lý danh mục
@@ -145,7 +187,10 @@ Route::prefix('v1')->group(function () {
             Route::get('/{category_id}', [CategoryController::class, 'show']);
             Route::put('/{category_id}', [CategoryController::class, 'update']);
             Route::put('/{category_id}/toggle-status', [CategoryController::class, 'toggleStatus']);
+<<<<<<< HEAD
             Route::delete('/{category_id}', [CategoryController::class, 'destroy']); // Xóa danh mục
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         });
 
         // Quản lý sản phẩm
@@ -161,7 +206,11 @@ Route::prefix('v1')->group(function () {
         // Quản lý đơn hàng
         Route::prefix('orders')->group(function () {
             Route::get('/', [OrderController::class, 'adminIndex']);        // Danh sách đơn hàng
+<<<<<<< HEAD
             Route::get('/{order_id}', [OrderController::class, 'adminShow']);        // Chi tiết cho admin
+=======
+            Route::get('/{order_id}', [OrderController::class, 'show']);
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             Route::put('/{order_id}/status', [OrderController::class, 'updateStatus']); // Cập nhật trạng thái
         });
 
@@ -174,12 +223,20 @@ Route::prefix('v1')->group(function () {
 
         // Quản lý khuyến mãi
         Route::prefix('promotions')->group(function () {
+<<<<<<< HEAD
             Route::get('/', [PromotionController::class, 'adminIndex']);
             Route::post('/', [PromotionController::class, 'store']);
             Route::get('/{promotion_id}', [PromotionController::class, 'show']);
             Route::put('/{promotion_id}', [PromotionController::class, 'update']);
             Route::put('/{promotion_id}/toggle-status', [PromotionController::class, 'toggleStatus']);
             Route::delete('/{promotion_id}', [PromotionController::class, 'destroy']);
+=======
+            Route::get('/', [PromotionController::class, 'adminIndex']);     // Danh
+            Route::post('/', [PromotionController::class, 'store']);         // Thêm khuyến mãi
+            Route::get('/{promotion_id}', [PromotionController::class, 'show']);
+            Route::put('/{promotion_id}', [PromotionController::class, 'update']);
+            Route::put('/{promotion_id}/toggle-status', [PromotionController::class, 'toggleStatus']);
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         });
 
         // Quản lý tin tức

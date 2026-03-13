@@ -216,7 +216,11 @@
                   <!-- Nội dung bình luận giữ nguyên, chỉ cần đảm bảo ảnh reviewer dùng đúng đường dẫn nếu có -->
                   <div class="review-header">
                     <img
+<<<<<<< HEAD
                       :src="comment.user?.avatar ? storageUrl(comment.user.avatar) : 'https://ui-avatars.com/api/?name=' + (comment.user?.full_name?.charAt(0) || 'K')"
+=======
+                      :src="comment.user?.avatar ? 'http://localhost:8000/storage/' + comment.user.avatar : 'https://ui-avatars.com/api/?name=' + (comment.user?.full_name?.charAt(0) || 'K')"
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                       alt="Avatar"
                       class="reviewer-avatar"
                     />
@@ -276,7 +280,10 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/api'
 import { useAuthStore } from '@/stores/auth'
+<<<<<<< HEAD
 import { storageUrl } from '@/utils/image'
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 const route = useRoute()
 const router = useRouter()
@@ -322,7 +329,11 @@ const getMainImage = computed(() => {
   if (selectedImage.value) {
     return selectedImage.value.startsWith('http') 
       ? selectedImage.value 
+<<<<<<< HEAD
       : storageUrl(selectedImage.value)
+=======
+      : `http://localhost:8000/storage/${selectedImage.value.replace(/^\/+/, '')}`
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   }
 
   // 2. Ảnh đầu tiên của variant đang chọn
@@ -349,7 +360,11 @@ const getMainImage = computed(() => {
     const firstImage = urls[0]
     return firstImage.startsWith('http') 
       ? firstImage 
+<<<<<<< HEAD
       : storageUrl(firstImage)
+=======
+      : `http://localhost:8000/storage/${firstImage.replace(/^\/+/, '')}`
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   }
 
   return ''
@@ -370,7 +385,11 @@ const variantImages = computed(() => {
   return urls.map(url => {
     return url.startsWith('http') 
       ? url 
+<<<<<<< HEAD
       : storageUrl(url)
+=======
+      : `http://localhost:8000/storage/${url.replace(/^\/+/, '')}`
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   })
 })
 
@@ -381,10 +400,21 @@ const getRelatedImage = (related) => {
     let path = firstVariant.image_urls[0]
     if (Array.isArray(path)) path = path[0]
     if (path && !path.startsWith('http')) {
+<<<<<<< HEAD
       return storageUrl(path)
     }
     return path
   }
+=======
+      return `http://localhost:8000/storage/${path.replace(/^\/+/, '')}`
+    }
+    return path
+<<<<<<< HEAD
+  }
+=======
+  }gitignore
+>>>>>>> 6d95040 (1)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 
 // Các computed khác giữ nguyên
@@ -420,7 +450,11 @@ const selectVariant = (variant) => {
   
   if (urls.length > 0) {
     const first = urls[0]
+<<<<<<< HEAD
     selectedImage.value = storageUrl(first)
+=======
+    selectedImage.value = first.startsWith('http') ? first : `http://localhost:8000/storage/${first.replace(/^\/+/, '')}`
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   } else {
     selectedImage.value = null
   }
@@ -493,6 +527,10 @@ onMounted(async () => {
 
   try {
     const res = await api.get(`/products/${slug}`)
+<<<<<<< HEAD
+=======
+    console.log('API response:', res.data)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
     product.value = res.data.product || res.data.data || res.data || null
 

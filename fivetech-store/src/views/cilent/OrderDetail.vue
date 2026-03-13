@@ -49,11 +49,16 @@
           </div>
 
           <!-- Progress Steps -->
+<<<<<<< HEAD
           <div class="order-progress" v-if="order.status !== 'completed'">
+=======
+          <div class="order-progress" v-if="order.status !== 'cancelled' && order.status !== 'completed'">
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             <div class="progress-track">
               <div class="progress-fill" :style="{ width: order.progress + '%' }"></div>
             </div>
             <div class="progress-steps">
+<<<<<<< HEAD
               <div class="step" :class="{ completed: order.progress >= 33 }">
                 <span class="step-dot"></span>
                 <span class="step-label">Chờ xử lý</span>
@@ -65,6 +70,27 @@
               <div class="step" :class="{ completed: order.progress >= 100 }">
                 <span class="step-dot"></span>
                 <span class="step-label">Hoàn thành</span>
+=======
+              <div class="step" :class="{ completed: order.progress >= 10 }">
+                <span class="step-dot"></span>
+                <span class="step-label">Đặt hàng</span>
+              </div>
+              <div class="step" :class="{ completed: order.progress >= 30 }">
+                <span class="step-dot"></span>
+                <span class="step-label">Xác nhận</span>
+              </div>
+              <div class="step" :class="{ completed: order.progress >= 50 }">
+                <span class="step-dot"></span>
+                <span class="step-label">Xử lý</span>
+              </div>
+              <div class="step" :class="{ completed: order.progress >= 70 }">
+                <span class="step-dot"></span>
+                <span class="step-label">Vận chuyển</span>
+              </div>
+              <div class="step" :class="{ completed: order.progress >= 90 }">
+                <span class="step-dot"></span>
+                <span class="step-label">Thành công</span>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
               </div>
             </div>
           </div>
@@ -166,6 +192,7 @@
           <div class="order-summary">
             <div class="summary-row">
               <span class="label">Tạm tính:</span>
+<<<<<<< HEAD
               <span class="value">{{ formatPrice(order.total_amount) }}</span>
             </div>
             <div class="summary-row">
@@ -179,6 +206,21 @@
             <div class="summary-row total">
               <span class="label">Tổng cộng:</span>
               <span class="value">{{ formatPrice(order.final_amount) }}</span>
+=======
+              <span class="value">{{ formatPrice(order.total) }}</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Phí vận chuyển:</span>
+              <span class="value">Miễn phí</span>
+            </div>
+            <div class="summary-row discount" v-if="order.discount > 0">
+              <span class="label">Giảm giá:</span>
+              <span class="value">-{{ formatPrice(order.discount) }}</span>
+            </div>
+            <div class="summary-row total">
+              <span class="label">Tổng cộng:</span>
+              <span class="value">{{ formatPrice(order.total) }}</span>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             </div>
           </div>
 
@@ -189,7 +231,11 @@
               Quay lại
             </router-link>
             <button 
+<<<<<<< HEAD
               v-if="order.status === 'pending'" 
+=======
+              v-if="order.status === 'pending' || order.status === 'confirmed'" 
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
               class="btn-cancel"
               @click="cancelOrder"
             >
@@ -224,7 +270,11 @@ const error = ref(null)
 const order = ref(null)
 
 const formatPrice = (price) => {
+<<<<<<< HEAD
   return new Intl.NumberFormat('vi-VN').format(price || 0) + '₫'
+=======
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price || 0)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 
 const formatDate = (dateString) => {
@@ -442,16 +492,42 @@ onMounted(() => {
   color: #d97706;
 }
 
+<<<<<<< HEAD
 .order-status.shipping {
+=======
+.order-status.confirmed {
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   background: #dbeafe;
   color: #2563eb;
 }
 
+<<<<<<< HEAD
+=======
+.order-status.processing {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.order-status.shipping {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+.order-status.delivered,
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 .order-status.completed {
   background: #dcfce7;
   color: #16a34a;
 }
 
+<<<<<<< HEAD
+=======
+.order-status.cancelled {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 /* Progress Steps */
 .order-progress {
   background: #fff;

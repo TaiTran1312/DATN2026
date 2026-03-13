@@ -2,7 +2,11 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import MainLayout from '@/layouts/MainLayout.vue'
 import AdminLayout from '@/layouts/AdminLayout.vue'
+<<<<<<< HEAD
 import { useAdminAuthStore } from '@/stores/adminAuth'
+=======
+
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 // Public routes (không cần đăng nhập)
 const publicRoutes = [
   // Home page with its own header/footer (standalone)
@@ -29,19 +33,31 @@ const publicRoutes = [
         path: '/account',
         name: 'UserProfile',
         component: () => import('@/views/cilent/UserProfile.vue'),
+<<<<<<< HEAD
         meta: { title: 'Tài khoản của tôi', requiresAuth: true }
+=======
+        meta: { title: 'Tài khoản của tôi' }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   },
   {
         path: '/profile/edit',
         name: 'ProfileEdit',
         component: () => import('@/views/cilent/ProfileEdit.vue'),
+<<<<<<< HEAD
         meta: { title: 'Chỉnh sửa thông tin', requiresAuth: true }
+=======
+        meta: { title: 'Chỉnh sửa thông tin' }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   },
   {
         path: '/profile/change-password',
         name: 'ChangePassword',
         component: () => import('@/views/cilent/ChangePassword.vue'),
+<<<<<<< HEAD
         meta: { title: 'Đổi mật khẩu', requiresAuth: true }
+=======
+        meta: { title: 'Đổi mật khẩu' }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   },
   {
         path: '/forgot-password',
@@ -107,7 +123,11 @@ const publicRoutes = [
       },
       { path: 'checkout', name: 'Checkout', component: () => import('@/views/cilent/CheckoutView.vue'), meta: { title: 'Thanh toán' } },
       { path: 'order-success', name: 'OrderSuccess', component: () => import('@/views/cilent/OrderSuccess.vue'), meta: { title: 'Đặt hàng thành công' } },
+<<<<<<< HEAD
       { path: 'orders/:id', name: 'OrderDetail', component: () => import('@/views/cilent/OrderDetail.vue'), meta: { title: 'Chi tiết đơn hàng', requiresAuth: true } }
+=======
+      { path: 'orders/:id', name: 'OrderDetail', component: () => import('@/views/cilent/OrderDetail.vue'), meta: { title: 'Chi tiết đơn hàng' } }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
     ]
   }
 ]
@@ -222,6 +242,7 @@ const router = createRouter({
   }
 })
 
+<<<<<<< HEAD
 // Navigation Guards
 router.beforeEach((to, from, next) => {
   // Cập nhật title
@@ -255,5 +276,31 @@ router.beforeEach((to, from, next) => {
 
   next()
 })
+=======
+// // Navigation Guards (ví dụ cơ bản - bạn có thể mở rộng sau)
+// router.beforeEach((to, from, next) => {
+//   // Cập nhật title
+//   document.title = to.meta.title ? `${to.meta.title} | FiveTech Store` : 'FiveTech Store'
+
+//   // Kiểm tra requiresAuth
+//   const isAuthenticated = !!localStorage.getItem('token') // thay bằng logic auth thật của bạn (Pinia store)
+
+//   if (to.meta.requiresAuth && !isAuthenticated) {
+//     next({ name: 'Login', query: { redirect: to.fullPath } })
+//   } else if (to.meta.guestOnly && isAuthenticated) {
+//     next({ name: 'Home' })
+//   } else if (to.meta.requiresAdmin) {
+//     // Giả sử bạn có role trong store hoặc token
+//     const isAdmin = true // thay bằng check thật: user.role === 'admin'
+//     if (!isAdmin) {
+//       next({ name: 'Home' })
+//     } else {
+//       next()
+//     }
+//   } else {
+//     next()
+//   }
+// })
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 export default router

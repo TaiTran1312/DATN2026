@@ -44,12 +44,15 @@
             </tr>
           </thead>
           <tbody>
+<<<<<<< HEAD
             <tr v-if="isLoading">
               <td colspan="8" style="text-align:center; padding: 40px; color: var(--admin-text-muted);">Đang tải...</td>
             </tr>
             <tr v-else-if="filteredVouchers.length === 0">
               <td colspan="8" style="text-align:center; padding: 40px; color: var(--admin-text-muted);">Không có dữ liệu</td>
             </tr>
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             <tr v-for="voucher in filteredVouchers" :key="voucher.id">
               <td style="font-weight:600; color: var(--admin-text);">#{{ voucher.id }}</td>
               <td>
@@ -59,10 +62,17 @@
                 {{ formatDiscount(voucher) }}
               </td>
               <td>{{ formatCurrency(voucher.minOrder) }}</td>
+<<<<<<< HEAD
               <td>{{ voucher.used }} / {{ voucher.limit === null || voucher.limit === -1 ? '∞' : voucher.limit }}</td>
               <td style="color: var(--admin-text-soft);">{{ voucher.endDate }}</td>
               <td>
                 <span class="status-badge" :class="getVoucherStatusClass(voucher)" style="cursor:pointer;" @click="toggleVoucherStatus(voucher)" title="Click để thay đổi trạng thái">{{ getVoucherStatusText(voucher) }}</span>
+=======
+              <td>{{ voucher.used }} / {{ voucher.limit === -1 ? '∞' : voucher.limit }}</td>
+              <td style="color: var(--admin-text-soft);">{{ voucher.endDate }}</td>
+              <td>
+                <span class="status-badge" :class="getVoucherStatusClass(voucher)">{{ getVoucherStatusText(voucher) }}</span>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
               </td>
               <td>
                 <div class="action-btns">
@@ -81,6 +91,7 @@
 
       <!-- Pagination -->
       <div class="admin-pagination">
+<<<<<<< HEAD
         <div class="pagination-info">Tổng cộng {{ total }} mã giảm giá</div>
         <div class="pagination-btns">
           <button class="page-btn" @click="goToPage(currentPage - 1)" :disabled="currentPage <= 1">
@@ -90,6 +101,13 @@
           <button class="page-btn" @click="goToPage(currentPage + 1)" :disabled="currentPage >= lastPage">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
+=======
+        <div class="pagination-info">Hiển thị 1-{{ filteredVouchers.length }} trên tổng số {{ vouchers.length }} mã</div>
+        <div class="pagination-btns">
+          <button class="page-btn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         </div>
       </div>
     </div>
@@ -111,7 +129,11 @@
             <div class="admin-form-group">
               <label>Loại giảm giá</label>
               <select class="admin-select" v-model="currentVoucher.type">
+<<<<<<< HEAD
                 <option value="percentage">Phần trăm (%)</option>
+=======
+                <option value="percent">Phần trăm (%)</option>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                 <option value="fixed">Số tiền cố định (VNĐ)</option>
               </select>
             </div>
@@ -167,13 +189,18 @@
 </template>
 
 <script setup>
+<<<<<<< HEAD
 import { ref, computed, onMounted, watch } from 'vue'
 import api from '@/api'
+=======
+import { ref, computed } from 'vue'
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 const searchQuery = ref('')
 const filterStatus = ref('')
 const showModal = ref(false)
 const isEditing = ref(false)
+<<<<<<< HEAD
 const isLoading = ref(false)
 const currentPage = ref(1)
 const lastPage = ref(1)
@@ -237,6 +264,64 @@ const defaultVoucher = () => ({
 
 const currentVoucher = ref(defaultVoucher())
 
+=======
+
+const vouchers = ref([
+  {
+    id: 1,
+    code: 'WELCOME',
+    type: 'percent',
+    value: 10,
+    minOrder: 0,
+    maxDiscount: 50000,
+    startDate: '2026-01-01',
+    endDate: '2026-12-31',
+    limit: -1,
+    used: 156,
+    isActive: true
+  },
+  {
+    id: 2,
+    code: 'TET2026',
+    type: 'fixed',
+    value: 50000,
+    minOrder: 500000,
+    maxDiscount: null,
+    startDate: '2026-01-15',
+    endDate: '2026-02-15',
+    limit: 100,
+    used: 89,
+    isActive: true
+  },
+  {
+    id: 3,
+    code: 'FREESHIP',
+    type: 'fixed',
+    value: 30000,
+    minOrder: 200000,
+    maxDiscount: null,
+    startDate: '2026-01-01',
+    endDate: '2026-06-30',
+    limit: 500,
+    used: 120,
+    isActive: false
+  }
+])
+
+const currentVoucher = ref({
+  id: null,
+  code: '',
+  type: 'percent',
+  value: 0,
+  minOrder: 0,
+  maxDiscount: 0,
+  startDate: '',
+  endDate: '',
+  limit: -1,
+  isActive: true
+})
+
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 const getVoucherStatus = (v) => {
   if (!v.isActive) return 'disabled'
   const now = new Date()
@@ -254,6 +339,7 @@ const getVoucherStatusText = (v) => {
 
 const getVoucherStatusClass = (v) => {
   const status = getVoucherStatus(v)
+<<<<<<< HEAD
   if (status === 'active') return 'active'
   if (status === 'expired') return 'cancelled'
   return 'inactive'
@@ -273,11 +359,49 @@ const formatDiscount = (v) => {
 const filteredVouchers = computed(() => {
   if (filterStatus.value !== 'expired') return vouchers.value
   return vouchers.value.filter(v => getVoucherStatus(v) === 'expired')
+=======
+  if (status === 'active') return 'active' // Green
+  if (status === 'expired') return 'cancelled' // Red
+  return 'inactive' // Gray/Orange
+}
+
+const formatCurrency = (value) => {
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value)
+}
+
+const formatDiscount = (v) => {
+  if (v.type === 'percent') return `${v.value}%`
+  return formatCurrency(v.value)
+}
+
+const filteredVouchers = computed(() => {
+  return vouchers.value.filter(v => {
+    const matchSearch = v.code.toLowerCase().includes(searchQuery.value.toLowerCase())
+    const status = getVoucherStatus(v)
+    const matchStatus = filterStatus.value ? status === filterStatus.value : true
+    return matchSearch && matchStatus
+  })
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 })
 
 const openAddModal = () => {
   isEditing.value = false
+<<<<<<< HEAD
   currentVoucher.value = defaultVoucher()
+=======
+  currentVoucher.value = {
+    id: null,
+    code: '',
+    type: 'percent',
+    value: 10,
+    minOrder: 0,
+    maxDiscount: 0,
+    startDate: new Date().toISOString().split('T')[0],
+    endDate: '',
+    limit: -1,
+    isActive: true
+  }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   showModal.value = true
 }
 
@@ -287,6 +411,7 @@ const editVoucher = (v) => {
   showModal.value = true
 }
 
+<<<<<<< HEAD
 const deleteVoucher = async (id) => {
   if (!confirm('Bạn có chắc muốn xóa mã voucher này?')) return
   try {
@@ -294,6 +419,11 @@ const deleteVoucher = async (id) => {
     await fetchVouchers()
   } catch (err) {
     alert(err.response?.data?.message || 'Lỗi khi xóa voucher')
+=======
+const deleteVoucher = (id) => {
+  if(confirm('Bạn có chắc muốn xóa mã voucher này?')) {
+    vouchers.value = vouchers.value.filter(v => v.id !== id)
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   }
 }
 
@@ -301,6 +431,7 @@ const closeModal = () => {
   showModal.value = false
 }
 
+<<<<<<< HEAD
 const saveVoucher = async () => {
   if (!currentVoucher.value.code.trim()) {
     alert('Vui lòng nhập mã voucher')
@@ -348,6 +479,22 @@ const goToPage = (page) => {
   if (page < 1 || page > lastPage.value) return
   currentPage.value = page
   fetchVouchers()
+=======
+const saveVoucher = () => {
+  if (isEditing.value) {
+    const index = vouchers.value.findIndex(v => v.id === currentVoucher.value.id)
+    if (index !== -1) {
+      vouchers.value[index] = { ...vouchers.value[index], ...currentVoucher.value }
+    }
+  } else {
+    vouchers.value.unshift({
+      id: vouchers.value.length + 10,
+      ...currentVoucher.value,
+      used: 0
+    })
+  }
+  closeModal()
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 </script>
 

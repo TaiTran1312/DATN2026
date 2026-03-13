@@ -17,6 +17,10 @@
           <option value="pending">Chờ xử lý</option>
           <option value="shipping">Đang giao</option>
           <option value="completed">Hoàn thành</option>
+<<<<<<< HEAD
+=======
+          <option value="cancelled">Đã huỷ</option>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         </select>
       </div>
     </div>
@@ -167,6 +171,7 @@
             </div>
           </div>
 
+<<<<<<< HEAD
           <!-- Order Items -->
           <div style="margin-bottom: 20px;">
             <h4 style="font-size: 14px; font-weight: 600; color: var(--admin-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">📝 Sản phẩm trong đơn</h4>
@@ -212,13 +217,24 @@
             </div>
           </div>
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
           <!-- Update Status -->
           <div class="admin-form-group">
             <label>Cập nhật trạng thái đơn hàng</label>
             <select class="admin-select" v-model="selectedOrder.status">
               <option value="pending">Chờ xử lý</option>
+<<<<<<< HEAD
               <option value="shipping">Đang giao</option>
               <option value="completed">Hoàn thành</option>
+=======
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="processing">Đang xử lý</option>
+              <option value="shipping">Đang giao</option>
+              <option value="delivered">Đã giao</option>
+              <option value="completed">Hoàn thành</option>
+              <option value="cancelled">Đã huỷ</option>
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             </select>
           </div>
         </div>
@@ -300,12 +316,17 @@ onMounted(() => {
 })
 
 // Format price
+<<<<<<< HEAD
 const formatPrice = (price) => price ? new Intl.NumberFormat('vi-VN').format(price) + '₫' : '0₫'
+=======
+const formatPrice = (price) => price ? price.toLocaleString('vi-VN') + '₫' : '0₫'
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 // Format date
 const formatDate = (date) => new Date(date).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
 
 // Modal detail
+<<<<<<< HEAD
 // Fetch order detail
 const openDetail = async (order) => {
   try {
@@ -319,6 +340,11 @@ const openDetail = async (order) => {
     selectedOrder.value = { ...order }
     showDetail.value = true
   }
+=======
+const openDetail = (order) => {
+  selectedOrder.value = { ...order }
+  showDetail.value = true
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }
 
 const closeDetail = () => {
@@ -328,11 +354,17 @@ const closeDetail = () => {
 
 const updateOrderStatus = async () => {
   try {
+<<<<<<< HEAD
     const orderId = selectedOrder.value.order_id || selectedOrder.value.id
     await api.put(`/admin/orders/${orderId}/status`, { status: selectedOrder.value.status })
     fetchOrders()
     closeDetail()
     alert('Cập nhật trạng thái thành công!')
+=======
+    await api.put(`/admin/orders/${selectedOrder.value.id}/status`, { status: selectedOrder.value.status })
+    fetchOrders()
+    closeDetail()
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
   } catch (err) {
     console.error('Lỗi cập nhật trạng thái:', err)
     alert('Có lỗi khi cập nhật trạng thái đơn hàng')
@@ -343,6 +375,15 @@ const updateOrderStatus = async () => {
 <style scoped>
 /* Giữ nguyên style cũ của bạn */
 .status-badge.pending { background: #fef3c7; color: #d97706; }
+<<<<<<< HEAD
 .status-badge.shipping { background: #dbeafe; color: #2563eb; }
 .status-badge.completed { background: #d1fae5; color: #059669; }
+=======
+.status-badge.confirmed { background: #dbeafe; color: #2563eb; }
+.status-badge.processing { background: #e0e7ff; color: #4f46e5; }
+.status-badge.shipping { background: #dbeafe; color: #2563eb; }
+.status-badge.delivered { background: #d1fae5; color: #059669; }
+.status-badge.completed { background: #d1fae5; color: #059669; }
+.status-badge.cancelled { background: #fee2e2; color: #dc2626; }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 </style>

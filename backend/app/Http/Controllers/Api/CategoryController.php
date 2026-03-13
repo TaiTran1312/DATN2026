@@ -149,6 +149,7 @@ class CategoryController extends Controller
             'message' => $category->is_active ? 'Đã hiển thị danh mục' : 'Đã ẩn danh mục'
         ]);
     }
+<<<<<<< HEAD
 
     public function destroy($category_id)
     {
@@ -161,4 +162,6 @@ class CategoryController extends Controller
         $category->delete();
         return response()->json(['message' => 'Đã xóa danh mục thành công']);
     }
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 }

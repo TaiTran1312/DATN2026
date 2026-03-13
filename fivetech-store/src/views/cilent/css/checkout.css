@@ -189,6 +189,7 @@
     margin-bottom: 20px;
 }
 
+<<<<<<< HEAD
 .checkout-form .form-group.full-width {
     grid-column: 1 / -1;
 }
@@ -218,6 +219,8 @@
     background: #fef2f2;
 }
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 .checkout-form .form-label {
     display: block;
     font-size: 14px;

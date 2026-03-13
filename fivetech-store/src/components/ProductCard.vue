@@ -11,7 +11,11 @@
     <div class="product-image-wrapper">
       <!-- Hình ảnh -->
       <img 
+<<<<<<< HEAD
         :src="storageUrl(product.variants?.[0]?.image_urls?.[0])"
+=======
+        :src="'http://localhost:8000/storage/' + product.variants?.[0]?.image_urls?.[0]"
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         :alt="product.name"
         class="product-image"
       />
@@ -109,7 +113,10 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '@/api'
+<<<<<<< HEAD
 import { storageUrl } from '@/utils/image'
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 const props = defineProps<{
   product: {

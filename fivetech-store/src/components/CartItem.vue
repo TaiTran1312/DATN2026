@@ -1,7 +1,11 @@
 <template>
   <div class="flex gap-6 bg-white p-6 rounded-xl shadow">
     <img 
+<<<<<<< HEAD
                   :src="storageUrl(product.variants?.[0]?.image_urls?.[0])"
+=======
+                  :src="'http://localhost:8000/storage/' + product.variants?.[0]?.image_urls?.[0]"
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                   :alt="product.name"
                   class="product-image"
                 />
@@ -42,7 +46,10 @@ import { onMounted } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
+<<<<<<< HEAD
 import { storageUrl } from '@/utils/image'
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
 const cartStore = useCartStore()
 const auth = useAuthStore()

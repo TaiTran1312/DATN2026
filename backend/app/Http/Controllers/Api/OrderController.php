@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+<<<<<<< HEAD
+=======
+use Illuminate\Support\Str;
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -29,17 +33,26 @@ class OrderController extends Controller
             'shipping_address' => 'nullable|string|max:500',
             'note' => 'nullable|string|max:1000',
             'coupon_code' => 'nullable|string|max:50',
+<<<<<<< HEAD
             // Guest customer info
             'customer_name' => 'nullable|string|max:100',
             'phone' => 'nullable|string|max:20',
             'email' => 'nullable|email|max:100',
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         ]);
 
         DB::beginTransaction();
 
         try {
+<<<<<<< HEAD
             // Guest luôn dùng user_id = 1, không tin vào header
             $userId = Auth::check() ? Auth::id() : 1;
+=======
+            // Guest user_id from header or query param (for guest with user_id = 1)
+            $guestUserId = $request->header('X-Guest-User-Id') ?? $request->query('guest_user_id');
+            $userId = Auth::check() ? Auth::id() : ($guestUserId ?? 1);
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
             // Lấy thông tin user từ bảng users
             $user = User::find($userId);
@@ -55,6 +68,7 @@ class OrderController extends Controller
             $customerEmail = $user ? $user->email : 'guest@fivetech.vn';
             $customerAddress = $user ? $user->address : '';
 
+<<<<<<< HEAD
             // Override với thông tin từ request nếu là guest (khách chưa đăng nhập)
             if (!Auth::check() && $request->has('customer_name')) {
                 $customerName = $request->customer_name;
@@ -63,6 +77,8 @@ class OrderController extends Controller
                 $customerAddress = $request->shipping_address ?? '';
             }
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             $subtotal = 0;
             $orderItemsData = [];
 
@@ -82,6 +98,7 @@ class OrderController extends Controller
                     }
                 }
 
+<<<<<<< HEAD
                 // Tính giá đúng: lấy từ product (discount_price hoặc base_price) + variant price_extra
                 $product = $cartItem->product;
                 $variant = $cartItem->variant;
@@ -96,6 +113,14 @@ class OrderController extends Controller
                 // Cộng thêm price_extra từ variant nếu có
                 if ($variant && $variant->price_extra > 0) {
                     $unitPrice += $variant->price_extra;
+=======
+                $unitPrice = $cartItem->price;
+                if ($cartItem->variant_id && $itemData['variant_id']) {
+                    $variant = ProductVariant::find($itemData['variant_id']);
+                    if ($variant && $variant->price_extra > 0) {
+                        $unitPrice += $variant->price_extra;
+                    }
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                 }
 
                 $stock = $cartItem->variant ? $cartItem->variant->stock : 9999;
@@ -109,7 +134,11 @@ class OrderController extends Controller
                     'product_id' => $cartItem->product_id,
                     'variant_id' => $itemData['variant_id'] ?? $cartItem->variant_id,
                     'quantity' => $itemData['quantity'],
+<<<<<<< HEAD
                     'price_at_purchase' => $unitPrice,
+=======
+                    'price' => $unitPrice,
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                 ];
             }
 
@@ -122,6 +151,7 @@ class OrderController extends Controller
             if (!empty($validated['coupon_code'])) {
                 $promo = \App\Models\Promotion::where('code', $validated['coupon_code'])
                     ->where('is_active', true)
+<<<<<<< HEAD
                     ->where('start_date', '<=', now())
                     ->where('end_date', '>=', now())
                     ->first();
@@ -146,13 +176,28 @@ class OrderController extends Controller
                             // Tăng số lần sử dụng
                             $promo->increment('used_count');
                         }
+=======
+                    ->first();
+                if ($promo) {
+                    $promoId = $promo->id;
+                    // Tính giảm giá
+                    if ($promo->discount_type === 'percentage') {
+                        $discountAmount = $subtotal * ($promo->discount_value / 100);
+                    } else {
+                        $discountAmount = $promo->discount_value;
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                     }
                 }
             }
 
+<<<<<<< HEAD
             // Tính phí ship server-side — không tin giá trị từ client
             // Miễn phí nếu subtotal >= 300.000đ
             $shippingFee = $subtotal >= 300000 ? 0 : 30000;
+=======
+            // Tính toán các khoản
+            $shippingFee = $request->shipping_fee ?? 0;
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             $totalAmount = $subtotal - $discountAmount + $shippingFee;
 
             $order = Order::create([
@@ -166,6 +211,7 @@ class OrderController extends Controller
                 'payment_method' => $validated['payment_method'],
                 'shipping_address' => $validated['shipping_address'] ?? null,
                 'note' => $validated['note'] ?? null,
+<<<<<<< HEAD
                 // Customer info
                 'customer_name' => $customerName,
                 'customer_phone' => $customerPhone,
@@ -186,6 +232,12 @@ class OrderController extends Controller
                     ProductVariant::where('variant_id', $data['variant_id'])
                         ->decrement('stock', $data['quantity']);
                 }
+=======
+            ]);
+
+            foreach ($orderItemsData as $data) {
+                $order->items()->create($data);
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             }
 
             if (Auth::check()) {
@@ -225,7 +277,11 @@ class OrderController extends Controller
         $user = $request->user();
 
         $orders = Order::where('user_id', $user->id)
+<<<<<<< HEAD
             ->with(['items.product', 'items.variant.product'])
+=======
+            ->with(['items.product', 'items.variant'])
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -249,11 +305,18 @@ class OrderController extends Controller
                             $image = '/storage/' . $imageUrls[0];
                         }
                     }
+<<<<<<< HEAD
                     $product = $item->product ?? $item->variant?->product;
                     return [
                         'id' => $item->id,
                         'product_id' => $item->product_id ?? $item->variant?->product_id,
                         'name' => $product?->name ?? 'Sản phẩm',
+=======
+                    return [
+                        'id' => $item->id,
+                        'product_id' => $item->product_id,
+                        'name' => $item->product->name ?? 'Sản phẩm',
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                         'variant' => $item->variant
                             ? ($item->variant->color . ' ' . $item->variant->storage_size)
                             : null,
@@ -266,11 +329,19 @@ class OrderController extends Controller
         });
 
         $currentOrders = $orders->filter(function ($order) {
+<<<<<<< HEAD
             return in_array($order['status'], ['pending', 'shipping']);
         })->values();
 
         $historyOrders = $orders->filter(function ($order) {
             return in_array($order['status'], ['completed']);
+=======
+            return in_array($order['status'], ['pending', 'confirmed', 'processing', 'shipping']);
+        })->values();
+
+        $historyOrders = $orders->filter(function ($order) {
+            return in_array($order['status'], ['delivered', 'completed', 'cancelled']);
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         })->values();
 
         return response()->json([
@@ -285,11 +356,19 @@ class OrderController extends Controller
     public function show(Request $request, $orderIdentifier)
     {
         // Chấp nhận cả order_id và order_code
+<<<<<<< HEAD
         $order = Order::where(function ($query) use ($orderIdentifier) {
             $query->where('order_id', $orderIdentifier)
                 ->orWhere('order_code', $orderIdentifier);
         })
             ->with(['items.product', 'items.variant.product', 'user'])
+=======
+        $order = Order::where(function($query) use ($orderIdentifier) {
+                $query->where('order_id', $orderIdentifier)
+                      ->orWhere('order_code', $orderIdentifier);
+            })
+            ->with(['items.product', 'items.variant', 'user'])
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             ->first();
 
         if (!$order) {
@@ -339,11 +418,18 @@ class OrderController extends Controller
                         $image = '/storage/' . $imageUrls[0];
                     }
                 }
+<<<<<<< HEAD
                 $product = $item->product ?? $item->variant?->product;
                 return [
                     'id' => $item->id,
                     'product_id' => $item->product_id ?? $item->variant?->product_id,
                     'name' => $product?->name ?? 'Sản phẩm',
+=======
+                return [
+                    'id' => $item->id,
+                    'product_id' => $item->product_id,
+                    'name' => $item->product->name ?? 'Sản phẩm',
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
                     'variant' => $item->variant
                         ? ($item->variant->color . ' ' . $item->variant->storage_size)
                         : null,
@@ -366,7 +452,10 @@ class OrderController extends Controller
 
         $order = Order::where('order_id', $order_id)
             ->where('user_id', $user->id)
+<<<<<<< HEAD
             ->with('items')
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             ->first();
 
         if (!$order) {
@@ -375,6 +464,7 @@ class OrderController extends Controller
             ], 404);
         }
 
+<<<<<<< HEAD
         if ($order->status !== 'pending') {
             return response()->json([
                 'message' => 'Chỉ có thể hủy đơn hàng đang chờ xử lý',
@@ -395,6 +485,18 @@ class OrderController extends Controller
 
         return response()->json([
             'message' => 'Đã hủy và xóa đơn hàng thành công',
+=======
+        if (!in_array($order->status, ['pending', 'confirmed'])) {
+            return response()->json([
+                'message' => 'Không thể hủy đơn hàng này',
+            ], 400);
+        }
+
+        $order->update(['status' => 'cancelled']);
+
+        return response()->json([
+            'message' => 'Hủy đơn hàng thành công',
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             'success' => true,
         ]);
     }
@@ -418,11 +520,19 @@ class OrderController extends Controller
 
         if ($order->status !== 'shipping') {
             return response()->json([
+<<<<<<< HEAD
                 'message' => 'Đơn hàng không trong trạng thái đang giao',
             ], 400);
         }
 
         $order->update(['status' => 'completed']);
+=======
+                'message' => 'Đơn hàng không trong trạng thái vận chuyển',
+            ], 400);
+        }
+
+        $order->update(['status' => 'delivered']);
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
 
         return response()->json([
             'message' => 'Xác nhận đã nhận hàng thành công',
@@ -448,6 +558,7 @@ class OrderController extends Controller
         // Search by order_code or user name
         if ($request->has('search') && $request->search) {
             $search = $request->search;
+<<<<<<< HEAD
             $query->where(function ($q) use ($search) {
                 $q->where('order_code', 'like', "%{$search}%")
                     ->orWhereHas('user', function ($userQuery) use ($search) {
@@ -455,6 +566,15 @@ class OrderController extends Controller
                             ->orWhere('phone', 'like', "%{$search}%")
                             ->orWhere('email', 'like', "%{$search}%");
                     });
+=======
+            $query->where(function($q) use ($search) {
+                $q->where('order_code', 'like', "%{$search}%")
+                  ->orWhereHas('user', function($userQuery) use ($search) {
+                      $userQuery->where('full_name', 'like', "%{$search}%")
+                                ->orWhere('phone', 'like', "%{$search}%")
+                                ->orWhere('email', 'like', "%{$search}%");
+                  });
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             });
         }
 
@@ -468,11 +588,14 @@ class OrderController extends Controller
 
         // Transform data to match frontend expectations
         $orders->getCollection()->transform(function ($order) {
+<<<<<<< HEAD
             // Ưu tiên lấy từ order fields, fallback sang user
             $customerName = $order->customer_name ?: ($order->user ? $order->user->full_name : 'Khách vãng lai');
             $customerPhone = $order->customer_phone ?: ($order->user ? $order->user->phone : '');
             $customerEmail = $order->customer_email ?: ($order->user ? $order->user->email : '');
 
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             return [
                 'id' => $order->order_id,
                 'order_code' => $order->order_code,
@@ -484,6 +607,7 @@ class OrderController extends Controller
                 'status' => $order->status,
                 'status_text' => $this->getStatusText($order->status),
                 'payment_method' => $order->payment_method,
+<<<<<<< HEAD
                 'shipping_address' => $order->shipping_address ?: $order->customer_address,
                 'note' => $order->note,
                 'created_at' => $order->created_at,
@@ -491,6 +615,15 @@ class OrderController extends Controller
                 'customer_name' => $customerName,
                 'phone' => $customerPhone,
                 'email' => $customerEmail,
+=======
+                'shipping_address' => $order->shipping_address,
+                'note' => $order->note,
+                'created_at' => $order->created_at,
+                'updated_at' => $order->updated_at,
+                'customer_name' => $order->user ? $order->user->full_name : 'Khách vãng lai',
+                'phone' => $order->user ? $order->user->phone : '',
+                'email' => $order->user ? $order->user->email : '',
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
             ];
         });
 
@@ -498,6 +631,7 @@ class OrderController extends Controller
     }
 
     /**
+<<<<<<< HEAD
      * Chi tiết đơn hàng cho admin (có đầy đủ thông tin sản phẩm)
      */
     public function adminShow($order_id)
@@ -550,12 +684,18 @@ class OrderController extends Controller
     }
 
     /**
+=======
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
      * Cập nhật trạng thái đơn hàng (admin)
      */
     public function updateStatus(Request $request, $order_id)
     {
         $validated = $request->validate([
+<<<<<<< HEAD
             'status' => 'required|string|in:pending,shipping,completed',
+=======
+            'status' => 'required|string|in:pending,confirmed,processing,shipping,delivered,completed,cancelled',
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         ]);
 
         $order = Order::where('order_id', $order_id)->first();
@@ -609,9 +749,19 @@ class OrderController extends Controller
     private function getStatusText($status)
     {
         $statuses = [
+<<<<<<< HEAD
             'pending' => 'Chờ xử lý',
             'shipping' => 'Đang giao',
             'completed' => 'Hoàn thành',
+=======
+            'pending' => 'Chờ xác nhận',
+            'confirmed' => 'Đã xác nhận',
+            'processing' => 'Đang xử lý',
+            'shipping' => 'Đang vận chuyển',
+            'delivered' => 'Đã giao hàng',
+            'completed' => 'Hoàn thành',
+            'cancelled' => 'Đã hủy',
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         ];
         return $statuses[$status] ?? $status;
     }
@@ -622,9 +772,19 @@ class OrderController extends Controller
     private function getStatusProgress($status)
     {
         $progress = [
+<<<<<<< HEAD
             'pending' => 33,
             'shipping' => 66,
             'completed' => 100,
+=======
+            'pending' => 10,
+            'confirmed' => 30,
+            'processing' => 50,
+            'shipping' => 70,
+            'delivered' => 90,
+            'completed' => 100,
+            'cancelled' => 100,
+>>>>>>> eacf7d2fbefbab66df6df9950ecc76f1cc018cb5
         ];
         return $progress[$status] ?? 0;
     }
